@@ -1,10 +1,10 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 13,
-  "versionName": "4.7.0",
+  "versionCode": 14,
+  "versionName": "4.8.0",
   "minSdk": 26,
-  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.7.0.apk",
-  "size": 4846440,
-  "sha256": "c0f582d162f0a95ed007ed971800afe0758537db0d79e7d3b39c8a483a7874c9",
-  "notes": "八套主题各有五种专属心情表情，首页、心情面板、月历和回顾随主题切换。日历离线显示 2025 至 2027 年中国大陆节假日，节名、休班标记、心情与经期可同时显示。点日期可查看放假类型。"
+  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.8.0.apk",
+  "size": 5047144,
+  "sha256": "1a00195471c8dbbe02bd7a9c4a959d8a54669b9db93b336f916026b7193e1c52",
+  "notes": "八套心情图案换成同一意象的连续变化。设置可分别开启自动刷新天气和自动检查更新。编辑时延后提示，下载和安装需确认。"
 }
