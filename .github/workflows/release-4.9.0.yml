@@ -1,0 +1,44 @@
+name: Publish OnePage 4.9.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-4.9.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'kiarabaaa-droid/OnePage-Updates' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify signed package and prepare metadata
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/eb9053262a71d3264354721c2ea06f44399b036a/OnePage-4.9.0.apk' -o OnePage-4.9.0.apk
+          echo 'ea9edb18d0467bf098359b2236890df368259aa8a8dde7800e102794fa8f4a04  OnePage-4.9.0.apk' | sha256sum -c -
+          test "$(wc -c < OnePage-4.9.0.apk)" -eq 5887496
+          cat >update.json <<'JSON'
+          {
+            "packageName": "com.yiriye.journal",
+            "versionCode": 15,
+            "versionName": "4.9.0",
+            "minSdk": 26,
+            "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.9.0/OnePage-4.9.0.apk",
+            "size": 5887496,
+            "sha256": "ea9edb18d0467bf098359b2236890df368259aa8a8dde7800e102794fa8f4a04",
+            "notes": "重新设计八套心情页。奶油胶、毛绒缝线、和纸、火漆信笺、星夜烫金、海玻璃、蕾丝银饰和剪报拼贴各有独立底页。五档心情保留原有含义，选中图案时会轻轻抬起，退出编辑再打开仍能查看原记录。"
+          }
+          JSON
+          echo 'bb32ade3c591b454b66d28939f85a0a3c7653edefe0e0f82c6d88477de5acc60  update.json' | sha256sum -c -
+      - name: Publish signed APK and update.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v4.9.0 OnePage-4.9.0.apk update.json --repo 'kiarabaaa-droid/OnePage-Updates' --target 'eb9053262a71d3264354721c2ea06f44399b036a' --latest --title '一日一页 v4.9.0 · 八套主题心情页' --notes '重新设计八套心情页。奶油胶、毛绒缝线、和纸、火漆信笺、星夜烫金、海玻璃、蕾丝银饰和剪报拼贴各有独立底页。五档心情保留原有含义，选中图案时会轻轻抬起，退出编辑再打开仍能查看原记录。 支持 Android 8.0 及以上版本。建议先备份再覆盖安装。'
+      - name: Test the public in-app update
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' -H 'Cache-Control: no-cache' 'https://github.com/kiarabaaa-droid/OnePage-Updates/releases/latest/download/update.json' -o public.json
+          cmp update.json public.json
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' "$(jq -r .apkUrl public.json)" -o public.apk
+          cmp public.apk OnePage-4.9.0.apk
