@@ -1,0 +1,10 @@
+{
+  "packageName": "com.yiriye.journal",
+  "versionCode": 9,
+  "versionName": "4.3.0",
+  "minSdk": 26,
+  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.3.0.apk",
+  "size": 3656585,
+  "sha256": "9ff87825fac974827b1343ae6f476f7bc44418d834539bc57a4c3ba390186cec",
+  "notes": "新增习惯页，支持每周目标、自动统计、手动补记及归档。账本收进生活记录。新增七套主题封面、心情图标和日记灵感，简化心情标签。"
+}
