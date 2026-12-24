@@ -2,7 +2,7 @@
 
 这里存放「一日一页」的公开安装包和版本说明。日记、照片和生活记录保存在手机上。
 
-**[下载 Android 安装包 v4.3.0](https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.3.0.apk)** · 3.49 MiB
+**[下载 Android 安装包 v4.3.0](https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.3.0/OnePage-4.3.0.apk)** · 3.49 MiB · [历史版本](https://github.com/kiarabaaa-droid/OnePage-Updates/releases)
 
 ## v4.3.0
 
@@ -15,8 +15,10 @@
 
 ## 应用内更新
 
-打开「设置 → 应用更新 → 更新源」，粘贴下面的地址并保存，按提示检查版本。启动检查可以自行开启，下载和安装需手动确认。
+在「设置 → 应用更新」点「立即检查更新」。v4.2.0 起已预设下方地址，v4.1.0 可手动填入「更新源」。更早的版本可下载 APK 覆盖安装。
 
-`https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/update.json`
+`https://github.com/kiarabaaa-droid/OnePage-Updates/releases/latest/download/update.json`
+
+如默认地址无法访问，也可尝试[备用更新清单](https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/update.json)。启动检查默认关闭，可自行开启。下载和安装都需要确认。
 
 安装包 SHA-256 为 `9ff87825fac974827b1343ae6f476f7bc44418d834539bc57a4c3ba390186cec`。
