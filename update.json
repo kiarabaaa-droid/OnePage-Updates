@@ -1,10 +1,10 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 11,
-  "versionName": "4.5.0",
+  "versionCode": 12,
+  "versionName": "4.6.0",
   "minSdk": 26,
-  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.5.0.apk",
-  "size": 4624011,
-  "sha256": "e2c685c40c522dc42a15f59a2a6905b0b20ef7657385b23f37056a502408ca97",
-  "notes": "新增第八套版式「剪报少女」。彩色漫画与黑白网点双封面，搭配撕纸日记、拼字刊头、四枚贴纸导航和漫画分镜弹窗。原七套版式和清单手势保留。"
+  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.6.0.apk",
+  "size": 4640395,
+  "sha256": "c6b1c501b4b1cd7d4451f74f9241f1bb9b31f6afd4413d04a19420e29eb59ed1",
+  "notes": "心情记录改用五档文字选择和多行备注。编辑面板固定保存按钮，版式卡片只留封面和名称。清单手势、习惯补记等操作说明移入设置里的使用文档。"
 }

@@ -2,15 +2,15 @@
 
 这里存放「一日一页」的公开安装包和版本说明。日记、照片和生活记录保存在手机上。
 
-**[下载 Android 安装包 v4.5.0](https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.5.0/OnePage-4.5.0.apk)** · 4.41 MiB · [历史版本](https://github.com/kiarabaaa-droid/OnePage-Updates/releases)
+**[下载 Android 安装包 v4.6.0](https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.6.0/OnePage-4.6.0.apk)** · 4.43 MiB · [历史版本](https://github.com/kiarabaaa-droid/OnePage-Updates/releases)
 
-## v4.5.0
+## v4.6.0
 
-- 新增「剪报少女」，在首页顶部打开版式选择器，选最后一行右侧。新封面是彩色漫画，经典封面是网点特写。
-- 拼字刊头、漫画日记、别针心情卡与四枚复古贴纸导航。日期区左右滑动可切换日期。
-- 保留其他七套版式和计划手势，切换版式共用原有数据。
+- 心情记录改用五档文字选择和多行备注。保留历史心情、标签和备注。
+- 编辑弹窗缩小装饰，保存与取消固定在下方。版式卡片只保留封面和名称。
+- 清单保留左滑删除、右滑完成和撤销。手势和补记等说明收进「设置 → 使用文档」。
 
-支持 Android 8.0 及以上版本。升级前建议先在「设置 → 备份与迁移」导出备份，再打开安装包覆盖安装，保留原有应用和数据。
+支持 Android 8.0 及以上版本。升级前建议先在「设置 → 数据与迁移」导出备份，再打开安装包覆盖安装，保留原有应用和数据。
 
 ## 应用内更新
 
@@ -20,4 +20,4 @@
 
 如默认地址无法访问，也可尝试[备用更新清单](https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/update.json)。启动检查默认关闭，可自行开启。下载和安装都需要确认。
 
-安装包 SHA-256 为 `e2c685c40c522dc42a15f59a2a6905b0b20ef7657385b23f37056a502408ca97`。
+安装包 SHA-256 为 `c6b1c501b4b1cd7d4451f74f9241f1bb9b31f6afd4413d04a19420e29eb59ed1`。
