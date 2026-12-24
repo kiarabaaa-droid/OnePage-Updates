@@ -1,10 +1,10 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 14,
-  "versionName": "4.8.0",
+  "versionCode": 15,
+  "versionName": "4.9.0",
   "minSdk": 26,
-  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.8.0.apk",
-  "size": 5047144,
-  "sha256": "1a00195471c8dbbe02bd7a9c4a959d8a54669b9db93b336f916026b7193e1c52",
-  "notes": "八套心情图案换成同一意象的连续变化。设置可分别开启自动刷新天气和自动检查更新。编辑时延后提示，下载和安装需确认。"
+  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.9.0.apk",
+  "size": 5887496,
+  "sha256": "ea9edb18d0467bf098359b2236890df368259aa8a8dde7800e102794fa8f4a04",
+  "notes": "重新设计八套心情页。奶油胶、毛绒缝线、和纸、火漆信笺、星夜烫金、海玻璃、蕾丝银饰和剪报拼贴各有独立底页。五档心情保留原有含义，选中图案时会轻轻抬起，退出编辑再打开仍能查看原记录。"
 }
