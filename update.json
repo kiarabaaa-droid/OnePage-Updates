@@ -1,10 +1,10 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 15,
-  "versionName": "4.9.0",
+  "versionCode": 16,
+  "versionName": "4.10.0",
   "minSdk": 26,
-  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.9.0.apk",
-  "size": 5887496,
-  "sha256": "ea9edb18d0467bf098359b2236890df368259aa8a8dde7800e102794fa8f4a04",
-  "notes": "重新设计八套心情页。奶油胶、毛绒缝线、和纸、火漆信笺、星夜烫金、海玻璃、蕾丝银饰和剪报拼贴各有独立底页。五档心情保留原有含义，选中图案时会轻轻抬起，退出编辑再打开仍能查看原记录。"
+  "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.10.0/OnePage-4.10.0.apk",
+  "size": 6150944,
+  "sha256": "aa87766b8e92e034267921fffef768b0a86832c2367321b693b9318a4f1d1815",
+  "notes": "删除计划后，撤销提示显示 3 秒并自动消失。首页点计划本可展开清单，返回时保留滚动位置。八套主题新增独立返回按钮、插画页眉与计划本，更新纸面纹理、勾选框和版式预览。"
 }
