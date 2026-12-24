@@ -1,0 +1,49 @@
+name: Publish OnePage 4.4.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-4.4.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'kiarabaaa-droid/OnePage-Updates' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the signed package and prepare update information
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 'https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/61bdb1fdcdc837bfd089cb3b6717a37ae3b07908/OnePage-4.4.0.apk' -o OnePage-4.4.0.apk
+          echo '9a0d28b2ade52e19694dc2e4b5c4e6dccd4680f9c26a2cb64e32218fe68ba41c  OnePage-4.4.0.apk' | sha256sum --check -
+          test "$(wc -c < OnePage-4.4.0.apk)" -eq 3660681
+          cat >update.json <<'JSON'
+          {
+            "packageName": "com.yiriye.journal",
+            "versionCode": 10,
+            "versionName": "4.4.0",
+            "minSdk": 26,
+            "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.4.0/OnePage-4.4.0.apk",
+            "size": 3660681,
+            "sha256": "9a0d28b2ade52e19694dc2e4b5c4e6dccd4680f9c26a2cb64e32218fe68ba41c",
+            "notes": "计划清单支持左滑删除、右滑完成，再次右滑恢复待办。新增滑动动画、触感反馈和逐条撤销，重复计划只删除当天这一项。"
+          }
+          JSON
+      - name: Publish signed APK and update.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v4.4.0 OnePage-4.4.0.apk update.json --repo 'kiarabaaa-droid/OnePage-Updates' --target '61bdb1fdcdc837bfd089cb3b6717a37ae3b07908' --latest --title '一日一页 v4.4.0' --notes '计划清单支持左滑删除、右滑完成，再次右滑恢复待办。新增滑动动画、触感反馈和逐条撤销，重复计划只删除当天这一项。 支持 Android 8.0 及以上版本。请先导出备份，再覆盖安装。'
+      - name: Fetch default update feed without authentication
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' -H 'Cache-Control: no-cache' -H 'Accept-Encoding: identity' 'https://github.com/kiarabaaa-droid/OnePage-Updates/releases/latest/download/update.json' -o update.json
+          echo 'abcb76f19f4827d4478d9defbdad8502b9b9cd65a84e5850eaabc5b17677e590  update.json' | sha256sum -c -
+          test "$(jq -r .apkUrl update.json)" = 'https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.4.0/OnePage-4.4.0.apk'
+      - name: Download the public APK from the feed and match bytes and SHA-256
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' -H 'Cache-Control: no-cache' -H 'Accept-Encoding: identity' "$(jq -r .apkUrl update.json)" -o app.apk
+          echo "$(jq -r .sha256 update.json)  app.apk" | sha256sum -c -
+          test "$(wc -c < app.apk)" -eq "$(jq -r .size update.json)"
