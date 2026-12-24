@@ -1,12 +1,12 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 18,
-  "versionName": "4.12.0",
+  "versionCode": 19,
+  "versionName": "4.13.0",
   "minSdk": 26,
-  "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.12.0/OnePage-4.12.0.apk",
-  "size": 6163302,
-  "sha256": "7b3518352490ea0ec4484054faf0dd76f8c6d9604ea928f7231bfffa363f9643",
-  "notes": "新增完全离线模式，暂停天气、节假日和更新请求。默认仅用官方更新源，先验证版本说明的数字签名，再提示下载。安装前核对文件摘要、包名、版本和应用签名。保留本机记录及原隐私设置。",
-  "signedPayload": "eyJwYWNrYWdlTmFtZSI6ImNvbS55aXJpeWUuam91cm5hbCIsInZlcnNpb25Db2RlIjoxOCwidmVyc2lvbk5hbWUiOiI0LjEyLjAiLCJtaW5TZGsiOjI2LCJhcGtVcmwiOiJodHRwczovL2dpdGh1Yi5jb20va2lhcmFiYWFhLWRyb2lkL09uZVBhZ2UtVXBkYXRlcy9yZWxlYXNlcy9kb3dubG9hZC92NC4xMi4wL09uZVBhZ2UtNC4xMi4wLmFwayIsInNpemUiOjYxNjMzMDIsInNoYTI1NiI6IjdiMzUxODM1MjQ5MGVhMGVjNDQ4NDA1NGZhZjBkZDc2ZjhjNmQ5NjA0ZWE5MjhmNzIzMWJmZmZhMzYzZjk2NDMiLCJub3RlcyI6IuaWsOWinuWujOWFqOemu+e6v+aooeW8j++8jOaaguWBnOWkqeawlOOAgeiKguWBh+aXpeWSjOabtOaWsOivt+axguOAgum7mOiupOS7heeUqOWumOaWueabtOaWsOa6kO+8jOWFiOmqjOivgeeJiOacrOivtOaYjueahOaVsOWtl+etvuWQje+8jOWGjeaPkOekuuS4i+i9veOAguWuieijheWJjeaguOWvueaWh+S7tuaRmOimgeOAgeWMheWQjeOAgeeJiOacrOWSjOW6lOeUqOetvuWQjeOAguS/neeVmeacrOacuuiusOW9leWPiuWOn+makOengeiuvue9ruOAgiJ9",
-  "signature": "d24LvONVd5TYz/UBiA33pu6NYEGu1tTxReADyFIrnRoEmrN+l93alFufPd7vWOeo8kZNZmagFS+q6ReyUVS6EgIpiyKnUdUqIOi5p7pIF9IX/hsVmphRhXUC39PHg/hxD89r7iQFqw/t15EQj/sh4wvUzhhoDyiXAlcypOmHVXynNkKwTK8vZb0mbSbzXqMj6wBYkQzluA7NMndVc7TrEMrpSCP3FeN2WUuxNS5PXCVLiHi4+sqi7W5UJxtkVDiX0ZrDZyEgF0/SmRaYNZlXINjMCTyApaH/FHsivDFj+e/VzXhwLhu9B4zqSmtDew86JFBu1BgRPNJPjjgZJCh0nQ=="
+  "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.13.0/OnePage-4.13.0.apk",
+  "size": 6175590,
+  "sha256": "9ac57aeae539b0133b42ea8b21bee9991ee7c933d4632149b67ba7dcc745f76e",
+  "notes": "新增隐私保护中的统计与分享。匿名使用统计默认关闭，开启后只在本机按天汇总。统计摘要与具体记录均默认不选，逐项核对后可导出独立密码加密的授权文件。支持离线汇总统计文件和只读查看授权记录，无自动上报。",
+  "signedPayload": "eyJwYWNrYWdlTmFtZSI6ImNvbS55aXJpeWUuam91cm5hbCIsInZlcnNpb25Db2RlIjoxOSwidmVyc2lvbk5hbWUiOiI0LjEzLjAiLCJtaW5TZGsiOjI2LCJhcGtVcmwiOiJodHRwczovL2dpdGh1Yi5jb20va2lhcmFiYWFhLWRyb2lkL09uZVBhZ2UtVXBkYXRlcy9yZWxlYXNlcy9kb3dubG9hZC92NC4xMy4wL09uZVBhZ2UtNC4xMy4wLmFwayIsInNpemUiOjYxNzU1OTAsInNoYTI1NiI6IjlhYzU3YWVhZTUzOWIwMTMzYjQyZWE4YjIxYmVlOTk5MWVlN2M5MzNkNDYzMjE0OWI2N2JhN2RjYzc0NWY3NmUiLCJub3RlcyI6IuaWsOWinumakOengeS/neaKpOS4reeahOe7n+iuoeS4juWIhuS6q+OAguWMv+WQjeS9v+eUqOe7n+iuoem7mOiupOWFs+mXre+8jOW8gOWQr+WQjuWPquWcqOacrOacuuaMieWkqeaxh+aAu+OAgue7n+iuoeaRmOimgeS4juWFt+S9k+iusOW9leWdh+m7mOiupOS4jemAie+8jOmAkOmhueaguOWvueWQjuWPr+WvvOWHuueLrOeri+WvhueggeWKoOWvhueahOaOiOadg+aWh+S7tuOAguaUr+aMgeemu+e6v+axh+aAu+e7n+iuoeaWh+S7tuWSjOWPquivu+afpeeci+aOiOadg+iusOW9le+8jOaXoOiHquWKqOS4iuaKpeOAgiJ9",
+  "signature": "pA4x4hQUAxmmygXEpNI+blWyooTbfqnsgiyWwSV561QWfhC5REuaJMZp2gaAxkrU2yCINYKTgaNWfZvvIDq11Kni5ddBa1mfaIuHwyt8X4IBwCHouuwlEcucsDJdGz6RPoI6eU7W2dwjklG2EzpxidoHW8dF2G1P+GyahzqXZJsc6QyLjGoOnBmHntcbt93WmBy7L2UUhq5dxXl1K3+Gxo0+kstzH6CbbhczXPajEW9GQYZzAWHDqoho3hFx9d2XLGB3G4sWGxO3xkTNfPSPDkgzpJPuIroHbsXh9nY2lGTYr3Vx9RtrqdQYQfnI5L12bEIJMyNk8Chm53AJTubdeA=="
 }

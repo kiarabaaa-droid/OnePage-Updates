@@ -2,13 +2,13 @@
 
 这里存放「一日一页」的公开安装包和版本说明。日记、照片和生活记录保存在手机上。
 
-**[下载 Android 安装包 v4.12.0](https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.12.0/OnePage-4.12.0.apk)** · 5.88 MiB · [历史版本](https://github.com/kiarabaaa-droid/OnePage-Updates/releases)
+**[下载 Android 安装包 v4.13.0](https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.13.0/OnePage-4.13.0.apk)** · 5.89 MiB · [历史版本](https://github.com/kiarabaaa-droid/OnePage-Updates/releases)
 
-## v4.12.0
+## v4.13.0
 
-- 在「设置 → 隐私保护 → 完全离线」暂停应用的联网功能，日记、计划和本地记录可继续使用。恢复联网会沿用原有自动检查设置。
-- 验证更新说明的数字签名后才会显示新版通知。安装前核对文件大小、SHA-256、包名、版本和应用签名。下载与安装都由你确认。
-- 默认只使用本仓库的更新源。可在更新设置中选官方备用地址。应用内不再接受单独粘贴的 APK 链接。
+- 在「设置 → 隐私保护 → 统计与分享」开启本机统计。默认关闭，开启后只统计最近 30 天的使用天数。关闭会清空本机统计。
+- 摘要与具体记录全部默认不选。每次手动勾选并核对预览，确认后用独立密码加密导出。文件和密码请分开发送，交付的副本无法远程撤回。
+- 收到文件后，可在同一页面汇总匿名统计或只读查看授权记录。应用不自动上报。请勿向公开仓库提交任何个人文件。
 
 支持 Android 8.0 及以上版本。升级前建议先在「设置 → 数据与迁移」导出备份，再打开安装包覆盖安装，保留原有应用和数据。
 
@@ -20,4 +20,4 @@
 
 如默认地址无法访问，也可尝试[备用更新清单](https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/update.json)。默认地址会自动检查，保留先前主动关闭的设置。下载和安装都需要确认。
 
-安装包 SHA-256 为 `7b3518352490ea0ec4484054faf0dd76f8c6d9604ea928f7231bfffa363f9643`。
+安装包 SHA-256 为 `9ac57aeae539b0133b42ea8b21bee9991ee7c933d4632149b67ba7dcc745f76e`。
