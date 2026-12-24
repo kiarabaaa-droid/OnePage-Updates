@@ -1,0 +1,44 @@
+name: Publish OnePage 4.7.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-4.7.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'kiarabaaa-droid/OnePage-Updates' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify signed package and prepare metadata
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/5d990b911b3350eb4350170b3520643d87b28be9/OnePage-4.7.0.apk' -o OnePage-4.7.0.apk
+          echo 'c0f582d162f0a95ed007ed971800afe0758537db0d79e7d3b39c8a483a7874c9  OnePage-4.7.0.apk' | sha256sum -c -
+          test "$(wc -c < OnePage-4.7.0.apk)" -eq 4846440
+          cat >update.json <<'JSON'
+          {
+            "packageName": "com.yiriye.journal",
+            "versionCode": 13,
+            "versionName": "4.7.0",
+            "minSdk": 26,
+            "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.7.0/OnePage-4.7.0.apk",
+            "size": 4846440,
+            "sha256": "c0f582d162f0a95ed007ed971800afe0758537db0d79e7d3b39c8a483a7874c9",
+            "notes": "八套主题各有五种专属心情表情，首页、心情面板、月历和回顾随主题切换。日历离线显示 2025 至 2027 年中国大陆节假日，节名、休班标记、心情与经期可同时显示。点日期可查看放假类型。"
+          }
+          JSON
+          echo '6822b3041e826ba3081861400a7c08547173e0cda9f14e4d056e166b13f11e3b  update.json' | sha256sum -c -
+      - name: Publish signed APK and update.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v4.7.0 OnePage-4.7.0.apk update.json --repo 'kiarabaaa-droid/OnePage-Updates' --target '5d990b911b3350eb4350170b3520643d87b28be9' --latest --title '一日一页 v4.7.0 · 主题表情与离线假日日历' --notes '八套主题各有五种专属心情表情，首页、心情面板、月历和回顾随主题切换。日历离线显示 2025 至 2027 年中国大陆节假日，节名、休班标记、心情与经期可同时显示。点日期可查看放假类型。 支持 Android 8.0 及以上版本。建议先备份再覆盖安装。'
+      - name: Test the public in-app update
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' -H 'Cache-Control: no-cache' 'https://github.com/kiarabaaa-droid/OnePage-Updates/releases/latest/download/update.json' -o public.json
+          cmp update.json public.json
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' "$(jq -r .apkUrl public.json)" -o public.apk
+          cmp public.apk OnePage-4.7.0.apk
