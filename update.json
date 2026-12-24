@@ -1,10 +1,10 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 12,
-  "versionName": "4.6.0",
+  "versionCode": 13,
+  "versionName": "4.7.0",
   "minSdk": 26,
-  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.6.0.apk",
-  "size": 4640395,
-  "sha256": "c6b1c501b4b1cd7d4451f74f9241f1bb9b31f6afd4413d04a19420e29eb59ed1",
-  "notes": "心情记录改用五档文字选择和多行备注。编辑面板固定保存按钮，版式卡片只留封面和名称。清单手势、习惯补记等操作说明移入设置里的使用文档。"
+  "apkUrl": "https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/OnePage-4.7.0.apk",
+  "size": 4846440,
+  "sha256": "c0f582d162f0a95ed007ed971800afe0758537db0d79e7d3b39c8a483a7874c9",
+  "notes": "八套主题各有五种专属心情表情，首页、心情面板、月历和回顾随主题切换。日历离线显示 2025 至 2027 年中国大陆节假日，节名、休班标记、心情与经期可同时显示。点日期可查看放假类型。"
 }
