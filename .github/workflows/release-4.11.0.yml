@@ -1,0 +1,44 @@
+name: Publish OnePage 4.11.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-4.11.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'kiarabaaa-droid/OnePage-Updates' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify signed package and prepare metadata
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/c2aebd4f1ddf54529af9a2bbaa788388967c601e/OnePage-4.11.0.apk' -o OnePage-4.11.0.apk
+          echo '73cc5d1f129764f19094f09836b60fa4f53f656f42f572cd8d5d455560afb56e  OnePage-4.11.0.apk' | sha256sum -c -
+          test "$(wc -c < OnePage-4.11.0.apk)" -eq 6159206
+          cat >update.json <<'JSON'
+          {
+            "packageName": "com.yiriye.journal",
+            "versionCode": 17,
+            "versionName": "4.11.0",
+            "minSdk": 26,
+            "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.11.0/OnePage-4.11.0.apk",
+            "size": 6159206,
+            "sha256": "73cc5d1f129764f19094f09836b60fa4f53f656f42f572cd8d5d455560afb56e",
+            "notes": "新增「设置 → 隐私保护」，可隐藏后台预览、待办标题和桌面进度。开启 PIN 后强制防截屏，可选熄屏立即锁定。支持独立密码加密备份和旧版 JSON 导入。请自行保管备份密码，忘记后无法找回。"
+          }
+          JSON
+          echo '5201434f8e415563d1b6f753b960ee6430d25b12143ef2e169ce54943a23e686  update.json' | sha256sum -c -
+      - name: Publish signed APK and update.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v4.11.0 OnePage-4.11.0.apk update.json --repo 'kiarabaaa-droid/OnePage-Updates' --target 'c2aebd4f1ddf54529af9a2bbaa788388967c601e' --latest --title '一日一页 v4.11.0 · 隐私保护与加密备份' --notes '新增「设置 → 隐私保护」，可隐藏后台预览、待办标题和桌面进度。开启 PIN 后强制防截屏，可选熄屏立即锁定。支持独立密码加密备份和旧版 JSON 导入。请自行保管备份密码，忘记后无法找回。 支持 Android 8.0 及以上版本。建议先备份再覆盖安装。'
+      - name: Test the public in-app update
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' -H 'Cache-Control: no-cache' 'https://github.com/kiarabaaa-droid/OnePage-Updates/releases/latest/download/update.json' -o public.json
+          cmp update.json public.json
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' "$(jq -r .apkUrl public.json)" -o public.apk
+          cmp public.apk OnePage-4.11.0.apk
