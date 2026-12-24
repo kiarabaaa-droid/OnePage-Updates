@@ -1,0 +1,46 @@
+name: Publish OnePage 4.12.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-4.12.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'kiarabaaa-droid/OnePage-Updates' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify signed package and prepare metadata
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/b08a418b5bd365f6d0e24f296e9810c1d00bf703/OnePage-4.12.0.apk' -o OnePage-4.12.0.apk
+          echo '7b3518352490ea0ec4484054faf0dd76f8c6d9604ea928f7231bfffa363f9643  OnePage-4.12.0.apk' | sha256sum -c -
+          test "$(wc -c < OnePage-4.12.0.apk)" -eq 6163302
+          cat >update.json <<'JSON'
+          {
+            "packageName": "com.yiriye.journal",
+            "versionCode": 18,
+            "versionName": "4.12.0",
+            "minSdk": 26,
+            "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.12.0/OnePage-4.12.0.apk",
+            "size": 6163302,
+            "sha256": "7b3518352490ea0ec4484054faf0dd76f8c6d9604ea928f7231bfffa363f9643",
+            "notes": "新增完全离线模式，暂停天气、节假日和更新请求。默认仅用官方更新源，先验证版本说明的数字签名，再提示下载。安装前核对文件摘要、包名、版本和应用签名。保留本机记录及原隐私设置。",
+            "signedPayload": "eyJwYWNrYWdlTmFtZSI6ImNvbS55aXJpeWUuam91cm5hbCIsInZlcnNpb25Db2RlIjoxOCwidmVyc2lvbk5hbWUiOiI0LjEyLjAiLCJtaW5TZGsiOjI2LCJhcGtVcmwiOiJodHRwczovL2dpdGh1Yi5jb20va2lhcmFiYWFhLWRyb2lkL09uZVBhZ2UtVXBkYXRlcy9yZWxlYXNlcy9kb3dubG9hZC92NC4xMi4wL09uZVBhZ2UtNC4xMi4wLmFwayIsInNpemUiOjYxNjMzMDIsInNoYTI1NiI6IjdiMzUxODM1MjQ5MGVhMGVjNDQ4NDA1NGZhZjBkZDc2ZjhjNmQ5NjA0ZWE5MjhmNzIzMWJmZmZhMzYzZjk2NDMiLCJub3RlcyI6IuaWsOWinuWujOWFqOemu+e6v+aooeW8j++8jOaaguWBnOWkqeawlOOAgeiKguWBh+aXpeWSjOabtOaWsOivt+axguOAgum7mOiupOS7heeUqOWumOaWueabtOaWsOa6kO+8jOWFiOmqjOivgeeJiOacrOivtOaYjueahOaVsOWtl+etvuWQje+8jOWGjeaPkOekuuS4i+i9veOAguWuieijheWJjeaguOWvueaWh+S7tuaRmOimgeOAgeWMheWQjeOAgeeJiOacrOWSjOW6lOeUqOetvuWQjeOAguS/neeVmeacrOacuuiusOW9leWPiuWOn+makOengeiuvue9ruOAgiJ9",
+            "signature": "d24LvONVd5TYz/UBiA33pu6NYEGu1tTxReADyFIrnRoEmrN+l93alFufPd7vWOeo8kZNZmagFS+q6ReyUVS6EgIpiyKnUdUqIOi5p7pIF9IX/hsVmphRhXUC39PHg/hxD89r7iQFqw/t15EQj/sh4wvUzhhoDyiXAlcypOmHVXynNkKwTK8vZb0mbSbzXqMj6wBYkQzluA7NMndVc7TrEMrpSCP3FeN2WUuxNS5PXCVLiHi4+sqi7W5UJxtkVDiX0ZrDZyEgF0/SmRaYNZlXINjMCTyApaH/FHsivDFj+e/VzXhwLhu9B4zqSmtDew86JFBu1BgRPNJPjjgZJCh0nQ=="
+          }
+          JSON
+          echo '9fdadec0cdce6236829c1da4dad9f01ece3a5b259d2b9912c1a3a77419b91874  update.json' | sha256sum -c -
+      - name: Publish signed APK and update.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v4.12.0 OnePage-4.12.0.apk update.json --repo 'kiarabaaa-droid/OnePage-Updates' --target 'b08a418b5bd365f6d0e24f296e9810c1d00bf703' --latest --title '一日一页 v4.12.0 · 网络保护与签名更新' --notes '新增完全离线模式，暂停天气、节假日和更新请求。默认仅用官方更新源，先验证版本说明的数字签名，再提示下载。安装前核对文件摘要、包名、版本和应用签名。保留本机记录及原隐私设置。 支持 Android 8.0 及以上版本。建议先备份再覆盖安装。'
+      - name: Test the public in-app update
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' -H 'Cache-Control: no-cache' 'https://github.com/kiarabaaa-droid/OnePage-Updates/releases/latest/download/update.json' -o public.json
+          cmp update.json public.json
+          curl -fsSL --retry 3 --max-redirs 5 --proto '=https' -A 'OnePage-Android-Updater' "$(jq -r .apkUrl public.json)" -o public.apk
+          cmp public.apk OnePage-4.12.0.apk
