@@ -1,10 +1,12 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 17,
-  "versionName": "4.11.0",
+  "versionCode": 18,
+  "versionName": "4.12.0",
   "minSdk": 26,
-  "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.11.0/OnePage-4.11.0.apk",
-  "size": 6159206,
-  "sha256": "73cc5d1f129764f19094f09836b60fa4f53f656f42f572cd8d5d455560afb56e",
-  "notes": "新增「设置 → 隐私保护」，可隐藏后台预览、待办标题和桌面进度。开启 PIN 后强制防截屏，可选熄屏立即锁定。支持独立密码加密备份和旧版 JSON 导入。请自行保管备份密码，忘记后无法找回。"
+  "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.12.0/OnePage-4.12.0.apk",
+  "size": 6163302,
+  "sha256": "7b3518352490ea0ec4484054faf0dd76f8c6d9604ea928f7231bfffa363f9643",
+  "notes": "新增完全离线模式，暂停天气、节假日和更新请求。默认仅用官方更新源，先验证版本说明的数字签名，再提示下载。安装前核对文件摘要、包名、版本和应用签名。保留本机记录及原隐私设置。",
+  "signedPayload": "eyJwYWNrYWdlTmFtZSI6ImNvbS55aXJpeWUuam91cm5hbCIsInZlcnNpb25Db2RlIjoxOCwidmVyc2lvbk5hbWUiOiI0LjEyLjAiLCJtaW5TZGsiOjI2LCJhcGtVcmwiOiJodHRwczovL2dpdGh1Yi5jb20va2lhcmFiYWFhLWRyb2lkL09uZVBhZ2UtVXBkYXRlcy9yZWxlYXNlcy9kb3dubG9hZC92NC4xMi4wL09uZVBhZ2UtNC4xMi4wLmFwayIsInNpemUiOjYxNjMzMDIsInNoYTI1NiI6IjdiMzUxODM1MjQ5MGVhMGVjNDQ4NDA1NGZhZjBkZDc2ZjhjNmQ5NjA0ZWE5MjhmNzIzMWJmZmZhMzYzZjk2NDMiLCJub3RlcyI6IuaWsOWinuWujOWFqOemu+e6v+aooeW8j++8jOaaguWBnOWkqeawlOOAgeiKguWBh+aXpeWSjOabtOaWsOivt+axguOAgum7mOiupOS7heeUqOWumOaWueabtOaWsOa6kO+8jOWFiOmqjOivgeeJiOacrOivtOaYjueahOaVsOWtl+etvuWQje+8jOWGjeaPkOekuuS4i+i9veOAguWuieijheWJjeaguOWvueaWh+S7tuaRmOimgeOAgeWMheWQjeOAgeeJiOacrOWSjOW6lOeUqOetvuWQjeOAguS/neeVmeacrOacuuiusOW9leWPiuWOn+makOengeiuvue9ruOAgiJ9",
+  "signature": "d24LvONVd5TYz/UBiA33pu6NYEGu1tTxReADyFIrnRoEmrN+l93alFufPd7vWOeo8kZNZmagFS+q6ReyUVS6EgIpiyKnUdUqIOi5p7pIF9IX/hsVmphRhXUC39PHg/hxD89r7iQFqw/t15EQj/sh4wvUzhhoDyiXAlcypOmHVXynNkKwTK8vZb0mbSbzXqMj6wBYkQzluA7NMndVc7TrEMrpSCP3FeN2WUuxNS5PXCVLiHi4+sqi7W5UJxtkVDiX0ZrDZyEgF0/SmRaYNZlXINjMCTyApaH/FHsivDFj+e/VzXhwLhu9B4zqSmtDew86JFBu1BgRPNJPjjgZJCh0nQ=="
 }
