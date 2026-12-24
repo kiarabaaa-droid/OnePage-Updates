@@ -1,10 +1,10 @@
 {
   "packageName": "com.yiriye.journal",
-  "versionCode": 16,
-  "versionName": "4.10.0",
+  "versionCode": 17,
+  "versionName": "4.11.0",
   "minSdk": 26,
-  "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.10.0/OnePage-4.10.0.apk",
-  "size": 6150944,
-  "sha256": "aa87766b8e92e034267921fffef768b0a86832c2367321b693b9318a4f1d1815",
-  "notes": "删除计划后，撤销提示显示 3 秒并自动消失。首页点计划本可展开清单，返回时保留滚动位置。八套主题新增独立返回按钮、插画页眉与计划本，更新纸面纹理、勾选框和版式预览。"
+  "apkUrl": "https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.11.0/OnePage-4.11.0.apk",
+  "size": 6159206,
+  "sha256": "73cc5d1f129764f19094f09836b60fa4f53f656f42f572cd8d5d455560afb56e",
+  "notes": "新增「设置 → 隐私保护」，可隐藏后台预览、待办标题和桌面进度。开启 PIN 后强制防截屏，可选熄屏立即锁定。支持独立密码加密备份和旧版 JSON 导入。请自行保管备份密码，忘记后无法找回。"
 }

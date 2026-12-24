@@ -2,13 +2,14 @@
 
 这里存放「一日一页」的公开安装包和版本说明。日记、照片和生活记录保存在手机上。
 
-**[下载 Android 安装包 v4.10.0](https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.10.0/OnePage-4.10.0.apk)** · 5.87 MiB · [历史版本](https://github.com/kiarabaaa-droid/OnePage-Updates/releases)
+**[下载 Android 安装包 v4.11.0](https://github.com/kiarabaaa-droid/OnePage-Updates/releases/download/v4.11.0/OnePage-4.11.0.apk)** · 5.87 MiB · [历史版本](https://github.com/kiarabaaa-droid/OnePage-Updates/releases)
 
-## v4.10.0
+## v4.11.0
 
-- 删除计划后，顶部的「撤销」保留 3 秒，连续删除时从最近一次提示起算。
-- 点首页底部的计划本可展开清单，查看待办数量和完成进度。返回可回到原先浏览的位置。
-- 八套主题分别设计了返回按钮、页眉和计划本封面，更新纸张、织物、勾选框和版式预览。
+- 在「设置 → 隐私保护」管理 PIN、生物识别、熄屏锁定与自动锁定时间。
+- 默认隐藏后台预览和待办标题。开启 PIN 后，禁止截屏和隐藏桌面进度也会生效。部分保护效果取决于系统版本和设备。
+- 可导出带独立密码的 .onepage 加密备份。请保管好密码，忘记后无法找回。旧版明文 JSON 仍可恢复，恢复时保留当前设备的 PIN 与隐私设置。
+- 应用锁保护界面访问，本机数据库未单独加密。明文 JSON 和 CSV 可直接读取，请妥善保管。
 
 支持 Android 8.0 及以上版本。升级前建议先在「设置 → 数据与迁移」导出备份，再打开安装包覆盖安装，保留原有应用和数据。
 
@@ -20,4 +21,4 @@
 
 如默认地址无法访问，也可尝试[备用更新清单](https://raw.githubusercontent.com/kiarabaaa-droid/OnePage-Updates/main/update.json)。默认地址会自动检查，保留先前主动关闭的设置。下载和安装都需要确认。
 
-安装包 SHA-256 为 `aa87766b8e92e034267921fffef768b0a86832c2367321b693b9318a4f1d1815`。
+安装包 SHA-256 为 `73cc5d1f129764f19094f09836b60fa4f53f656f42f572cd8d5d455560afb56e`。
